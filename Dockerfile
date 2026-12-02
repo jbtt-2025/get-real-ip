@@ -8,7 +8,7 @@ COPY go.mod ./
 # 如果未来引入了外部库（生成了 go.sum），请将其改为 COPY go.mod go.sum ./
 RUN go mod download
 
-# 复制源代码及配置文件 (包括 main.go 和 proxy_cidr.txt)
+# 复制源代码及配置文件 (包括 main.go 和 proxy_cidr.toml)
 COPY . .
 
 # 构建 Go 应用
@@ -29,8 +29,8 @@ WORKDIR /root/
 # 从 builder 阶段复制编译好的可执行文件
 COPY --from=builder /app/realip-server .
 
-# 从 builder 阶段复制 CDN 代理 IP 列表
-COPY --from=builder /app/proxy_cidr.txt .
+# 从 builder 阶段复制 CDN 代理 IP 配置
+COPY --from=builder /app/proxy_cidr.toml .
 
 # 暴露服务端口
 EXPOSE 8080
